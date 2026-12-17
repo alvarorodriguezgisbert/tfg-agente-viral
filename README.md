@@ -1,6 +1,6 @@
 # TFG · Agente de IA para detectar vídeos virales de YouTube
 
-Trabajo Fin de Grado de Álvaro Rodríguez Gisbert (Facultad de Ciencias Económicas y Empresariales, CEU), curso 2026-2027.
+Trabajo Fin de Grado de Álvaro Rodríguez Gisbert, curso 2026-2027.
 
 Este repositorio contiene el **recolector automático**: un programa en R que GitHub Actions ejecuta cada hora. Busca los vídeos nuevos del nicho «IA para trabajar» publicados en las últimas 3 horas, guarda su ficha y la de su canal, y mide sus visitas, likes y comentarios cada hora durante sus primeros 7 días.
 
