@@ -28,8 +28,10 @@ jobs:
         with:
           use-public-rspm: true
 
-      - name: Instalar httr2
-        run: Rscript -e 'install.packages("httr2")'
+      - name: Instalar httr2 y jsonlite
+        # jsonlite hace falta para leer las respuestas de YouTube (resp_body_json);
+        # las versiones recientes de httr2 ya no lo instalan por su cuenta
+        run: Rscript -e 'install.packages(c("httr2", "jsonlite"))'
 
       - name: Ejecutar el recolector
         env:
