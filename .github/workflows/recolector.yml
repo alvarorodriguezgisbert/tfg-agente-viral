@@ -1,0 +1,46 @@
+name: Recolector YouTube
+
+on:
+  schedule:
+    - cron: "17 * * * *"    # cada hora, en el minuto 17 (hora UTC)
+  workflow_dispatch:         # botón "Run workflow" para lanzarlo a mano
+
+permissions:
+  contents: write            # permite guardar los datos en el repositorio
+
+concurrency:
+  group: recolector          # nunca dos ejecuciones a la vez
+  cancel-in-progress: false
+
+jobs:
+  recoger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LANG: C.UTF-8          # para que los acentos y emojis se guarden bien
+      LC_ALL: C.UTF-8
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Instalar httr2
+        run: Rscript -e 'install.packages("httr2")'
+
+      - name: Ejecutar el recolector
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: Rscript recolector.R
+
+      - name: Guardar los datos en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos
+          git commit -m "Datos $(date -u +'%Y-%m-%d %H:%M') UTC" || echo "Sin datos nuevos"
+          git pull --rebase
+          git push
